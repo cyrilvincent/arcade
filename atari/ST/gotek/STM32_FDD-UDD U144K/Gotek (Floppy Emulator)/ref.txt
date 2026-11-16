@@ -1,0 +1,43 @@
+<< To to flash Gotek (FDD-UDD U144K) >>
+* Remove all jumpers from the Gotek drive
+* Wire an ST-Link-V2 programmer to the Gotek (Image 1)
+* Install and open "STM32 ST-Link Utility" in Windows (Image 2)
+* Hit connect button in ST-Link Utility then quickly unplug NRST (aka Pin 07)
+* The device should now be connected (Image 3)
+* NOTE: look at Image 3.5 to validate your connection settings if you have an issue
+* Now connect NRST (aka Pin 07) to RST pin on your ST-Link-V2 programmer
+* In ST-Link Utility go to Target->Program (Image 4)
+* Download FlashFloppy and extract
+* Select a FlashFloppy .hex firmware file and flash your Gotek (Image 5)
+* Now put a jumper on pins J2 (aka SO)
+* You're done!
+
+<< How to configure Gotek USB drive >>
+* Download FlashFloppy and extract
+* Copy "flashfloppy-vX.XX\HxC_Compat_Mode\<Atari_ST OR Amiga>\AUTOBOOT.HFE" to "flashfloppy-vX.XX" folder
+* Copy "flashfloppy-vX.XX\HxC_Compat_Mode\HXCSDFE.CFG" to "flashfloppy-vX.XX" folder
+* Copy all files in "flashfloppy-vX.XX" to your USB root
+* Create a games/app folder and add ".st" files.
+* You're done!
+
+<< How to mount .st files (On Atari ST computer) >>
+* Turn on your Atari/Amiga and use arrow keys to navigate menus (Hit help key for help)
+* Select a .st file and hit enter
+* Now select a mount slot (which is selectable via Gotek buttons)
+* Hit F7 to restart the computer with the last mounted .st image file
+* Use Gotek buttons to change what .st image is mounted from your configured slots or load back the Gotek manager app
+
+<< How to mount .st files (In Windows) >>
+* In cmd windows launch: "SDCard_HxC_Floppy_Emulator_Manager\Windows\HXCFEMNG.exe -disk:<USB-DRIVE-LETER>"
+* This launches FlashFloppy emulator thats the same as running it on actual Atari ST hardware
+* Follow the standard "How to mount .st files (On Atari ST computer)" directions but hit F10 to save & exit
+* Now eject USB drive and you're done.
+
+<< How to update Gotek firmware >>
+* Download new FlashFloppy firmware
+* Delete old FlashFloppy files on you USB drive
+* Follow steps in "How to configure Gotek USB drive"
+* With the power off hold both Gotek buttons down
+* Now with buttons held turn on power (the Gotek will update itself and restart)
+* Restart computer
+* You're done!
