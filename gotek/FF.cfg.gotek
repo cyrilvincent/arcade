@@ -1,0 +1,17 @@
+# Interface standard Shugart (compatible Amstrad PCW)
+interface = shugart
+
+# Type d'hôte (laisser unspecified pour détection auto des .DSK)
+host = unspecified
+
+# Gestion des signaux broche 2 et 34 (auto ou nc/rdy selon le comportement)
+pin02 = auto
+pin34 = auto
+
+# Évite les erreurs "Not Ready" lors des écritures/copies de fichiers volumineux
+write-drain = eot
+
+# Navigation et démarrage
+ejected-on-startup = no
+image-on-startup = last
+nav-mode = default
